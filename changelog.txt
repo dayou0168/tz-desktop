@@ -1,3 +1,22 @@
+1.0.5 (12.08.26)
+
+- Change the TZ login password under Settings > Privacy and Security, independently of two-step verification.
+- Check password length, confirmation and reuse of the current password before submission.
+- Publish the Windows x64 LTO installer, portable build, symbols and SHA-256 checksums.
+
+1.0.4 (10.08.26)
+
+- Publish a source-only Windows release and update the build version.
+
+1.0.3 (22.07.26)
+
+- Use tztg.tianze8.cc:2398 as the stable MTProto endpoint.
+- Publish the Windows x64 LTO build.
+
+1.0.2 (22.07.26)
+
+- Publish the Windows x64 LTO installer, portable build and separate debug symbols.
+
 1.0.1 (19.07.26)
 
 - Set the TZ Windows client brand and default Simplified Chinese language.

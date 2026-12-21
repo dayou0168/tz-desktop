@@ -1,3 +1,5 @@
+> This upstream guide covers Telegram Desktop. For TZ Desktop 1.0.5, use the [Windows x64 LTO build guide](TZ_WINDOWS_1.0.5_LTO_CODEX.zh-CN.md) and the [TZ workflow](../.github/workflows/tz-windows-release.yml). The TZ release provides Windows x64 binaries only.
+
 ## Build instructions for macOS
 
 ### Prepare folder

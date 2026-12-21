@@ -1,11 +1,11 @@
 # TZ Desktop 1.0.5 Windows LTO 构建交接
 
-本文是高配 Windows 电脑使用 Codex 构建 TZ Desktop 1.0.5 的当前权威入口。目标是生成 Windows x64 LTO 安装包、便携包、调试符号和 SHA-256 清单；开始前不需要修改客户端源码。
+[1.0.5 Windows x64 LTO 正式版](https://github.com/dayou0168/tz-desktop/releases/tag/1.0.5) 已发布。普通用户请直接[下载并校验](releases/1.0.5.zh-CN.md)。以下步骤用于复现构建与回归验收。
 
 ## 固定构建边界
 
 - 仓库：`https://github.com/dayou0168/tz-desktop.git`
-- tag：`1.0.5`
+- tag：`1.0.5`（`aaa98229e2557de24866b63d6ab0b0fd064aaaee`）
 - 版本：`1.0.5` / `1000005`
 - 架构：Windows x64
 - 配置：Release + LTO
@@ -83,7 +83,7 @@ configure.bat x64 ^
 7. 使用 workflow 中的串行 MSBuild 参数构建 `Telegram` Release x64；不要改成高并发。
 8. 使用 Inno Setup 6 和 7-Zip 生成发布文件并校验压缩包。
 
-## 预期产物
+## 发布文件
 
 最终发布目录应包含：
 
@@ -92,7 +92,7 @@ configure.bat x64 ^
 - `TZ-1.0.5-symbols.zip`
 - `SHA256SUMS.txt`
 
-源码 Release 不包含这些文件。只有高配电脑完成构建和实机验收后，才把它们上传到 [1.0.5 Release](https://github.com/dayou0168/tz-desktop/releases/tag/1.0.5)。
+以上四个文件均已随 `1.0.5` 发布。工作流通过 `workflow_dispatch` 手动触发，仅上传 Actions artifact。复现时为本次输出单独生成清单，保留原版 Release 和校验文件。
 
 ## 构建后验收
 
@@ -106,4 +106,4 @@ configure.bat x64 ^
 - 用户资料页的图片、视频、文件、链接和共同群组计数可见。
 - 安装、卸载、便携运行均通过；`SHA256SUMS.txt` 与三个产物一致。
 
-若以上任何一项未通过，不要上传二进制附件，也不要把 Actions artifact 或未验收的本地产物写成正式发布成功。
+记录复现环境、子模块版本、校验结果及未通过或未执行的场景。已发布文件的哈希只适用于原始发布包。

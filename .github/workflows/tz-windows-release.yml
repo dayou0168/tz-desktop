@@ -1,9 +1,6 @@
 name: TZ Windows Release
 
 on:
-  push:
-    branches:
-      - codex/tz-key-rotation-20261222
   workflow_dispatch:
     inputs:
       runner:

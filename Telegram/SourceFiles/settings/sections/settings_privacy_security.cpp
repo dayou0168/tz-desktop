@@ -66,6 +66,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/widgets/buttons.h"
 #include "ui/widgets/checkbox.h"
 #include "ui/widgets/fields/input_field.h"
+#include "ui/widgets/fields/password_input.h"
 #include "ui/wrap/slide_wrap.h"
 #include "ui/wrap/vertical_layout.h"
 #include "window/window_session_controller.h"
@@ -545,24 +546,27 @@ void ChangeTzLoginPasswordBox(
 	const auto layout = box->verticalLayout();
 	Ui::AddDividerText(layout, tr::lng_tz_login_password_description());
 	Ui::AddSkip(layout);
-	const auto currentPassword = box->addRow(
-		object_ptr<Ui::PasswordInput>(
-			box,
-			st::defaultInputField,
-			tr::lng_tz_login_password_current()),
-		st::boxRowPadding);
-	const auto newPassword = box->addRow(
-		object_ptr<Ui::PasswordInput>(
-			box,
-			st::defaultInputField,
-			tr::lng_tz_login_password_new()),
-		st::boxRowPadding);
-	const auto confirmPassword = box->addRow(
-		object_ptr<Ui::PasswordInput>(
-			box,
-			st::defaultInputField,
-			tr::lng_tz_login_password_confirm()),
-		st::boxRowPadding);
+	const auto addPasswordField = [&](rpl::producer<QString> placeholder) {
+		const auto &inputStyle = st::settingLocalPasscodeInputField;
+		auto container = object_ptr<Ui::RpWidget>(box);
+		container->resize(container->width(), inputStyle.heightMin);
+		const auto field = Ui::CreateChild<Ui::PasswordInput>(
+			container.data(),
+			inputStyle,
+			std::move(placeholder));
+		container->geometryValue(
+		) | rpl::on_next([=](const QRect &geometry) {
+			field->moveToLeft((geometry.width() - field->width()) / 2, 0);
+		}, container->lifetime());
+		box->addRow(std::move(container), st::boxRowPadding);
+		return field;
+	};
+	const auto currentPassword = addPasswordField(
+		tr::lng_tz_login_password_current());
+	const auto newPassword = addPasswordField(
+		tr::lng_tz_login_password_new());
+	const auto confirmPassword = addPasswordField(
+		tr::lng_tz_login_password_confirm());
 
 	struct State {
 		mtpRequestId requestId = 0;
@@ -629,14 +633,17 @@ void ChangeTzLoginPasswordBox(
 			}
 		}).handleFloodErrors().send();
 	};
-	currentPassword->submits() | rpl::on_next([=] {
+	QObject::connect(currentPassword, &Ui::PasswordInput::submitted, box, [=] {
 		newPassword->setFocusFast();
-	}, currentPassword->lifetime());
-	newPassword->submits() | rpl::on_next([=] {
+	});
+	QObject::connect(newPassword, &Ui::PasswordInput::submitted, box, [=] {
 		confirmPassword->setFocusFast();
-	}, newPassword->lifetime());
-	confirmPassword->submits(
-	) | rpl::on_next(submit, confirmPassword->lifetime());
+	});
+	QObject::connect(
+		confirmPassword,
+		&Ui::PasswordInput::submitted,
+		box,
+		submit);
 	box->addButton(tr::lng_tz_login_password_save(), submit);
 	box->addButton(tr::lng_cancel(), [=] { box->closeBox(); });
 }

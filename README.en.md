@@ -1,4 +1,6 @@
-# TZ Desktop 1.0.5
+# TZ Desktop 1.0.6 candidate
+
+The [1.0.6 candidate](docs/releases/1.0.6.zh-CN.md) uses the new server public key. Downloads below are for 1.0.5, which cannot establish new authorizations with the replacement server key.
 
 [简体中文](README.md) | **English**
 

@@ -22,7 +22,7 @@ int main() {
 	if (QStringView(Tz::kCompanyAscii) != QStringView(u"tianze")) {
 		return 6;
 	}
-	if (QStringView(Tz::kVersion) != QStringView(u"1.0.5")) {
+	if (QStringView(Tz::kVersion) != QStringView(u"1.0.6")) {
 		return 7;
 	}
 	if (QStringView(Tz::kLoginPasswordSettingsHint)

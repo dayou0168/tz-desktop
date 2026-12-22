@@ -1,4 +1,6 @@
-# TZ Desktop 1.0.5
+# TZ Desktop 1.0.6 候选版
+
+[1.0.6 候选版](docs/releases/1.0.6.zh-CN.md)更新了服务器公钥。以下下载链接仍为已发布的 1.0.5，旧版无法用新密钥建立授权。
 
 **简体中文** | [English](README.en.md)
 
